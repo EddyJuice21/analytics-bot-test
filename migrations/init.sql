@@ -24,23 +24,21 @@ CREATE INDEX IF NOT EXISTS idx_videos_creator ON videos(creator_id);
 
 -- Таблица истории изменений
 CREATE TABLE IF NOT EXISTS video_snapshots (
-    id SERIAL PRIMARY KEY,
+    id TEXT PRIMARY KEY,
     video_id TEXT NOT NULL REFERENCES videos(id) ON DELETE CASCADE,
 
-    -- Метрики на момент снапшота
     views_count INT DEFAULT 0,
     likes_count INT DEFAULT 0,
     comments_count INT DEFAULT 0,
     shares_count INT DEFAULT 0,
 
-    -- Разница с предыдущим снапшотом
-    delta_views INT DEFAULT 0,
-    delta_likes INT DEFAULT 0,
-    delta_comments INT DEFAULT 0,
-    delta_shares INT DEFAULT 0,
+    delta_views_count INT DEFAULT 0,
+    delta_likes_count INT DEFAULT 0,
+    delta_comments_count INT DEFAULT 0,
+    delta_reports_count INT DEFAULT 0,
 
-    snapshot_date DATE NOT NULL,          -- Дата снапшота
-    created_at TIMESTAMP DEFAULT NOW()    -- Точное время записи
+    snapshot_date DATE NOT NULL,
+    created_at TIMESTAMP DEFAULT NOW()
 );
 
 -- Индексы для снапшотов
